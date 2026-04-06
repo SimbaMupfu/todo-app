@@ -26,11 +26,6 @@ function Login(){
     }
 
     function handleSubmit(){
-        console.log(username)
-        console.log(password)
-    }
-
-    function handleSubmit(){
         if(username==='Simba' && password==='dummy'){
 
             setShowSuccessMessage(true)
@@ -41,24 +36,10 @@ function Login(){
         }
     }
 
-    function SuccessMessageComponent(){
-        if(showSuccessMessage){
-            return <div className='successMessage'>Authenticated Successfully.</div>
-        }
-        return null
-    }
-
-    function ErrorMessageComponent(){
-        if(showErrorMessage){
-            return <div className='errorMessage'>Authentication Failed. Please check your credentials.</div>
-        }
-        return null
-    }
-
     return (
         <div className="Login">
-            <SuccessMessageComponent />
-            <ErrorMessageComponent />
+            {showSuccessMessage && <div className='successMessage'>Authenticated Successfully.</div>}
+            {showErrorMessage && <div className='errorMessage'>Authentication Failed. Please check your credentials.</div>}
             
             <div className="LoginForm">
                 <div>
